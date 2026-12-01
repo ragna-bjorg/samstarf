@@ -4,24 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F1E6">
 <title>Ragna.is · Samstarf</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:ital,wght@0,400;0,600;0,700;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
 <style>
-  @font-face { font-family: "Gantari"; src: url("Gantari.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: "Caveat"; src: url("Caveat.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
   :root {
     /* ragna.is brand palette (sourdough) */
     --crust: #4A3524;      /* all lettering, logo ink */
     --toasted: #8A6844;    /* secondary text, captions */
     --wheat: #D8B077;      /* single accent, sparingly */
     --wheat-dark: #C89B5E;
-    --crumb: #EDE4D3;      /* panels, dividers */
+    --crumb: #EDE4D3;      /* dividers */
     --flour: #F7F1E6;      /* light background */
-    --line: #D8CBB4;
-    --line-soft: #E5DAC5;
-    --shadow: 0 4px 24px rgba(74, 53, 36, 0.08);
+    --white: #FFFFFF;
+    --line: #E3D8C4;
+    --line-soft: #EFE7D8;
+    --shadow: 0 6px 30px rgba(74, 53, 36, 0.07);
+    --shadow-lift: 0 14px 40px rgba(74, 53, 36, 0.13);
+    --ease: cubic-bezier(.2, .7, .2, 1);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -31,25 +37,25 @@
     color: var(--crust);
     line-height: 1.55;
     background-color: var(--flour);
+    -webkit-font-smoothing: antialiased;
   }
-  /* ===== PHOTO BACKGROUND ===== */
-  .bg-photos { position: fixed; inset: 0; z-index: -2; }
-  .bg-photos .bg-half {
-    position: absolute; top: 0; bottom: 0; width: 50%;
-    background-size: cover; background-position: center;
+  /* mjúkur, ljós bakgrunnur í stað mynda */
+  .bg-glow {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 8% -6%, rgba(216,176,119,0.20), transparent 62%),
+      radial-gradient(760px 520px at 104% 22%, rgba(237,228,211,0.95), transparent 60%),
+      radial-gradient(900px 600px at 50% 112%, rgba(216,176,119,0.13), transparent 62%),
+      var(--flour);
   }
-  .bg-photos .bg-left { left: 0; background-image: url('bord.jpg'); }
-  .bg-photos .bg-right { right: 0; background-image: url('braud.jpg'); }
-  .bg-photos::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(247,241,230,0.92) 0%, rgba(247,241,230,0.88) 40%, rgba(247,241,230,0.95) 100%);
+  .progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 50;
+    background: var(--wheat); transform-origin: left; transform: scaleX(0);
   }
   h1, h2, h3 { font-family: "Gantari", sans-serif; font-weight: 700; color: var(--crust); }
-  .accent-script { font-family: "Caveat", cursive; font-weight: 600; }
-  .small-label {
-    font-size: 0.7rem; letter-spacing: 3px;
-    text-transform: uppercase; color: var(--toasted);
-    font-weight: 700;
+  .eyebrow {
+    display: block; font-size: 0.68rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--toasted); font-weight: 700; margin-bottom: 8px;
   }
 
   /* ===== LAYOUT ===== */
@@ -63,35 +69,37 @@
   /* ===== PROFILE CARD ===== */
   .profile-card {
     position: sticky; top: 120px;
-    background: var(--crumb); border-radius: 20px;
+    background: var(--white); border-radius: 24px;
     box-shadow: var(--shadow);
     padding: 0 30px 30px; text-align: center;
     margin-top: 92px;
   }
+  .avatar-wrap {
+    width: 194px; height: 194px; border-radius: 50%;
+    margin: -92px auto 14px; padding: 5px;
+    background: conic-gradient(from 210deg, var(--wheat), var(--crumb), var(--wheat-dark), var(--wheat));
+    box-shadow: 0 10px 34px rgba(74, 53, 36, 0.16);
+  }
   .avatar {
-    width: 180px; height: 180px; border-radius: 50%; object-fit: cover;
-    border: 7px solid var(--flour);
-    box-shadow: 0 8px 30px rgba(74, 53, 36, 0.15);
-    margin-top: -92px; margin-bottom: 14px;
-    background: var(--flour);
+    width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+    border: 5px solid var(--white); background: var(--flour);
   }
   .wordmark { width: 100%; max-width: 300px; display: block; margin: 10px auto 12px; }
   .profile-tagline {
     font-family: "Caveat", cursive; font-weight: 600;
-    font-size: 1.35rem; color: var(--toasted); margin: 2px 0 4px;
+    font-size: 1.4rem; color: var(--toasted); margin: 2px 0 6px;
   }
-  .profile-loc { font-size: 0.85rem; color: var(--toasted); margin-bottom: 16px; }
   .total-line { font-size: 0.9rem; color: var(--toasted); margin-bottom: 14px; }
-  .total-line b { font-weight: 700; font-size: 1.15rem; color: var(--crust); }
+  .total-line b { font-weight: 700; font-size: 1.2rem; color: var(--crust); }
   .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
   .chip {
     display: inline-flex; align-items: center; gap: 6px;
-    border: 1px solid var(--line-soft); background: var(--flour);
+    border: 1px solid var(--line); background: var(--white);
     border-radius: 999px; padding: 6px 13px;
     font-size: 0.82rem; font-weight: 700; color: var(--crust);
-    text-decoration: none; transition: border-color .2s;
+    text-decoration: none; transition: transform .2s var(--ease), border-color .2s, box-shadow .2s;
   }
-  .chip:hover { border-color: var(--wheat); }
+  .chip:hover { border-color: var(--wheat); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(74,53,36,.10); }
   .chip .ic { color: var(--toasted); flex-shrink: 0; }
   .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 18px; }
   .tag {
@@ -100,138 +108,239 @@
   }
   .profile-bio { font-size: 0.92rem; color: var(--toasted); margin-bottom: 22px; }
   .cta-btn {
-    display: block; width: 100%; padding: 15px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 15px;
     background: var(--wheat); color: var(--crust);
     border-radius: 999px; text-decoration: none;
     font-size: 0.82rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
-    transition: background .2s;
+    transition: background .2s, transform .2s var(--ease), box-shadow .2s;
   }
-  .cta-btn:hover { background: var(--wheat-dark); }
+  .cta-btn:hover { background: var(--wheat-dark); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(200,155,94,.35); }
+  .cta-btn .arrow { transition: transform .2s var(--ease); }
+  .cta-btn:hover .arrow { transform: translateX(4px); }
   .profile-foot { margin-top: 16px; font-size: 0.72rem; color: var(--toasted); letter-spacing: 1px; }
 
   /* ===== RIGHT COLUMN ===== */
   .main-col { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
   .panel {
-    background: var(--crumb); border-radius: 20px;
-    box-shadow: var(--shadow); padding: 34px;
+    background: var(--white); border-radius: 24px;
+    box-shadow: var(--shadow); padding: 36px;
   }
-  .panel > h2 { font-family: "Caveat", cursive; font-weight: 600; font-size: 2.4rem; line-height: 1.05; margin-bottom: 6px; }
+  .panel > h2 { font-size: 1.85rem; line-height: 1.15; margin-bottom: 6px; letter-spacing: -0.3px; }
   .panel > h2 em { font-style: normal; color: var(--toasted); }
-  .panel-sub { font-size: 0.85rem; color: var(--toasted); font-style: italic; margin-bottom: 22px; }
+  .panel-sub { font-size: 0.9rem; color: var(--toasted); margin-bottom: 24px; }
 
-  /* stats grid */
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: 24px; min-height: 380px;
+    display: flex; align-items: flex-end;
+    padding: 40px; background: var(--crust);
+    box-shadow: var(--shadow);
+  }
+  .hero-img {
+    position: absolute; inset: 0; z-index: -2;
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%;
+    animation: heroZoom 14s var(--ease) both;
+  }
+  @keyframes heroZoom { from { transform: scale(1.09); } to { transform: scale(1); } }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(58,41,27,0.94) 0%, rgba(58,41,27,0.80) 38%, rgba(58,41,27,0.28) 72%, rgba(58,41,27,0.05) 100%),
+      linear-gradient(0deg, rgba(58,41,27,0.55) 0%, transparent 45%);
+  }
+  .hero-inner { max-width: 540px; }
+  .hero .eyebrow { color: var(--wheat); }
+  .hero h1 {
+    color: var(--flour); font-size: clamp(2rem, 3.6vw, 2.9rem);
+    line-height: 1.06; letter-spacing: -0.6px;
+  }
+  .hero .script {
+    display: block; font-family: "Caveat", cursive; font-weight: 600;
+    color: var(--wheat); font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.1; margin-top: 4px;
+  }
+  .hero p { color: rgba(247,241,230,0.88); font-size: 1.02rem; margin: 14px 0 22px; max-width: 440px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 13px 24px; border-radius: 999px; text-decoration: none;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    transition: transform .2s var(--ease), background .2s, border-color .2s, box-shadow .2s;
+  }
+  .btn-primary { background: var(--wheat); color: var(--crust); }
+  .btn-primary:hover { background: var(--wheat-dark); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+  .btn-ghost { color: var(--flour); border: 1px solid rgba(247,241,230,0.45); }
+  .btn-ghost:hover { border-color: var(--flour); background: rgba(247,241,230,0.10); transform: translateY(-2px); }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 26px; }
+  .hero-fact b { display: block; color: var(--flour); font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+  .hero-fact span { font-size: 0.7rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--wheat); font-weight: 600; }
+
+  /* ===== STATS ===== */
   .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .stat-card {
-    border: 1px solid var(--line-soft); border-radius: 14px;
-    padding: 18px 20px; background: var(--flour);
+    border: 1px solid var(--line-soft); border-radius: 16px;
+    padding: 20px 22px; background: var(--flour);
+    transition: transform .25s var(--ease), box-shadow .25s;
   }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
   .stat-card .st-label {
     display: flex; align-items: center; gap: 7px;
     font-size: 0.82rem; color: var(--toasted); font-weight: 600; margin-bottom: 6px;
   }
   .stat-card .st-label .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wheat); flex-shrink: 0; }
   .stat-card.t2 .st-label .dot { background: var(--toasted); }
-  .stat-card .st-value { font-family: "Caveat", cursive; font-weight: 600; font-size: 2.6rem; line-height: 1; color: var(--crust); }
-  .stat-card .st-note { font-size: 0.72rem; color: var(--toasted); margin-top: 3px; }
-  .stat-card.hero-stat { background: var(--crust); border-color: var(--crust); }
+  .stat-card .st-value { font-weight: 700; font-size: 2.1rem; line-height: 1.1; color: var(--crust); font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+  .stat-card .st-note { font-size: 0.74rem; color: var(--toasted); margin-top: 4px; }
+  .stat-card.hero-stat {
+    background: linear-gradient(135deg, #5A4230 0%, var(--crust) 60%, #3A291B 100%);
+    border-color: var(--crust);
+  }
   .stat-card.hero-stat .st-label { color: var(--wheat); }
-  .stat-card.hero-stat .st-label .dot { background: var(--wheat); }
+  .stat-card.hero-stat .st-label .dot { background: var(--wheat); box-shadow: 0 0 0 4px rgba(216,176,119,.22); }
   .stat-card.hero-stat .st-value { color: var(--flour); }
   .stat-card.hero-stat .st-note { color: var(--wheat); }
 
-  /* audience */
+  /* ===== AUDIENCE ===== */
   .aud-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .aud-box { border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px 22px; background: var(--flour); }
+  .aud-box { border: 1px solid var(--line-soft); border-radius: 16px; padding: 22px 24px; background: var(--flour); }
   .aud-box h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
   .aud-box h3 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--wheat); }
   .aud-box.full { grid-column: span 2; }
-  .gender-split { display: flex; justify-content: center; gap: 44px; text-align: center; padding: 8px 0 4px; }
-  .gender-percent { font-family: "Caveat", cursive; font-weight: 600; font-size: 3rem; line-height: 1; }
+  .aud-box { display: flex; flex-direction: column; }
+  .gender-split { display: flex; flex: 1; align-items: center; justify-content: center; gap: 44px; text-align: center; padding: 8px 0 4px; }
+  .gender-percent { font-weight: 700; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
   .gender-percent.women { color: var(--crust); }
   .gender-percent.men { color: var(--toasted); }
   .gender-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--toasted); margin-top: 6px; }
+  .gender-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 18px; background: var(--crumb); }
+  .gender-bar i { display: block; height: 100%; }
+  .gender-bar i:first-child { background: var(--crust); }
+  .gender-bar i:last-child { background: var(--wheat); }
   .bar-row { display: flex; align-items: center; margin-bottom: 9px; font-size: 0.86rem; }
   .bar-label { width: 100px; color: var(--toasted); font-weight: 600; flex-shrink: 0; }
   .bar-label.narrow { width: 52px; }
   .bar-bg { flex: 1; height: 12px; background: var(--crumb); border-radius: 999px; margin: 0 12px; overflow: hidden; }
-  .bar-fill { height: 100%; background: var(--wheat); border-radius: 999px; }
+  .bar-fill { height: 100%; background: var(--wheat); border-radius: 999px; transform-origin: left; }
   .bar-fill.t2 { background: var(--toasted); }
   .bar-val { width: 48px; text-align: right; font-weight: 700; color: var(--crust); font-size: 0.95rem; }
   .aud-note { font-size: 0.8rem; color: var(--toasted); font-style: italic; margin-top: 12px; }
   .insight-box {
-    margin-top: 14px; padding: 22px 28px 22px 52px;
-    background: var(--crust); border-radius: 14px; color: var(--flour); position: relative;
+    margin-top: 14px; padding: 24px 28px 24px 56px;
+    background: linear-gradient(135deg, #5A4230 0%, var(--crust) 70%);
+    border-radius: 16px; color: var(--flour); position: relative;
   }
   .insight-box .quote-mark {
-    position: absolute; left: 18px; top: 4px;
-    font-family: "Caveat", cursive; font-size: 2.8rem; color: var(--wheat); line-height: 1;
+    position: absolute; left: 20px; top: 6px;
+    font-family: "Caveat", cursive; font-size: 3rem; color: var(--wheat); line-height: 1;
   }
-  .insight-box p { font-family: "Gantari", sans-serif; font-style: italic; font-weight: 400; font-size: 1.05rem; line-height: 1.5; }
+  .insight-box p { font-style: italic; font-size: 1.05rem; line-height: 1.5; }
   .insight-box strong { color: var(--wheat); }
 
-  /* collage */
-  .collage-img { width: 100%; height: auto; display: block; border-radius: 14px; }
+  /* ===== COLLAGE + GALLERY ===== */
+  .collage-img { width: 100%; height: auto; display: block; border-radius: 16px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .shot {
+    position: relative; overflow: hidden; border-radius: 16px;
+    aspect-ratio: 4 / 5; background: var(--crumb);
+  }
+  .shot.wide { grid-column: span 2; aspect-ratio: auto; }
+  .shot img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .7s var(--ease);
+  }
+  .shot:hover img { transform: scale(1.06); }
+  .shot::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(58,41,27,0.72) 0%, rgba(58,41,27,0) 46%);
+  }
+  .shot figcaption {
+    position: absolute; left: 16px; right: 16px; bottom: 13px; z-index: 1;
+    color: var(--flour); font-weight: 700; font-size: 0.98rem; line-height: 1.2;
+  }
+  .shot figcaption small {
+    display: block; font-weight: 600; font-size: 0.64rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--wheat); margin-bottom: 2px;
+  }
 
-  /* services */
+  /* ===== SERVICES ===== */
   .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .service-card {
-    border: 1px solid var(--line-soft); border-radius: 14px;
+    display: flex; gap: 14px; align-items: flex-start;
+    border: 1px solid var(--line-soft); border-radius: 16px;
     background: var(--flour); padding: 18px 20px;
-    border-top: 3px solid var(--wheat);
+    transition: transform .25s var(--ease), box-shadow .25s, background .25s, border-color .25s;
   }
-  .service-card.t2 { border-top-color: var(--toasted); }
-  .service-card.t3 { border-top-color: var(--crust); }
-  .service-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 5px; }
-  .service-card p { font-size: 0.85rem; color: var(--toasted); }
+  .service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); background: var(--white); border-color: var(--wheat); }
+  .service-ic {
+    flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--white); border: 1px solid var(--line); color: var(--toasted);
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .service-card:hover .service-ic { background: var(--wheat); color: var(--crust); border-color: var(--wheat); }
+  .service-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 3px; }
+  .service-card p { font-size: 0.86rem; color: var(--toasted); }
   .pricing-note {
-    margin-top: 16px; padding: 16px 22px; background: var(--flour);
-    border: 1px solid var(--line-soft);
-    border-radius: 14px; text-align: center; font-style: italic; color: var(--toasted); font-size: 0.9rem;
+    margin-top: 16px; padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    background: var(--flour); border: 1px dashed var(--wheat);
+    border-radius: 16px; color: var(--toasted); font-size: 0.95rem;
   }
-  .pricing-note strong {
-    display: block; font-style: normal; color: var(--crust);
-    text-transform: uppercase; letter-spacing: 3px; font-size: 0.7rem; margin-bottom: 4px;
+  .pricing-note strong { color: var(--crust); }
+  .pricing-note a {
+    color: var(--crust); font-weight: 700; font-size: 0.76rem; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none; border-bottom: 2px solid var(--wheat); padding-bottom: 2px;
   }
+  .pricing-note a:hover { border-bottom-color: var(--crust); }
 
-  /* logos */
-  .logo-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  /* ===== LOGOS ===== */
+  .logo-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
   .logo-cell {
-    background: var(--flour); border: 1px solid var(--line-soft); border-radius: 14px;
+    background: var(--white); border: 1px solid var(--line-soft); border-radius: 16px;
     display: flex; align-items: center; justify-content: center;
-    padding: 20px 16px; min-height: 84px;
+    padding: 20px 16px; min-height: 88px;
     min-width: 0; overflow: hidden;
+    transition: transform .25s var(--ease), box-shadow .25s, border-color .25s;
   }
+  .logo-cell:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--wheat); }
   .logo-cell img {
     max-height: 40px; max-width: min(110px, 100%); width: auto; height: auto;
-    filter: grayscale(1); opacity: 0.6; transition: filter .25s, opacity .25s;
+    filter: grayscale(1); opacity: 0.62; transition: filter .25s, opacity .25s;
   }
   .logo-cell:hover img { filter: grayscale(0); opacity: 1; }
   .logo-word {
-    font-weight: 700; font-size: 0.95rem;
-    letter-spacing: 3px; color: var(--toasted); text-transform: uppercase; transition: color .25s;
+    font-weight: 700; font-size: 0.9rem; text-align: center;
+    letter-spacing: 2.5px; color: var(--toasted); text-transform: uppercase; transition: color .25s;
   }
   .logo-cell:hover .logo-word { color: var(--crust); }
 
-  /* instagram strip */
-  .ig-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
-  .ig-strip .instagram-media { margin: 0 auto !important; min-width: unset !important; max-width: 100% !important; border-radius: 14px !important; }
-  .blog-more {
-    display: inline-block; margin-top: 14px; font-size: 0.75rem; font-weight: 700;
-    letter-spacing: 2px; text-transform: uppercase; color: var(--toasted); text-decoration: none;
+  /* ===== CONTACT ===== */
+  .contact-panel {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: linear-gradient(135deg, #5A4230 0%, var(--crust) 55%, #3A291B 100%);
+    border-radius: 24px; box-shadow: var(--shadow); padding: 44px 40px;
   }
-  .blog-more:hover { color: var(--crust); text-decoration: underline; }
-
-  /* contact panel */
-  .contact-panel { background: var(--crust); border-radius: 20px; box-shadow: var(--shadow); padding: 38px; }
-  .contact-panel .small-label { color: var(--wheat); display: block; margin-bottom: 12px; }
-  .contact-panel .contact-message {
-    font-family: "Gantari", sans-serif; font-weight: 600;
-    font-size: 1.5rem; line-height: 1.4; color: var(--flour); margin-bottom: 24px;
+  .contact-panel::before {
+    content: ""; position: absolute; z-index: -1; right: -120px; top: -140px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(216,176,119,0.28), transparent 68%);
   }
-  .contact-panel .contact-message .accent { color: var(--wheat); }
-  .contact-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .contact-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .contact-panel .eyebrow { color: var(--wheat); }
+  .contact-logo { width: 150px; opacity: 0.95; }
+  .contact-message {
+    font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.2;
+    color: var(--flour); margin: 6px 0 24px; max-width: 560px; letter-spacing: -0.3px;
+  }
+  .contact-message .accent { font-family: "Caveat", cursive; font-weight: 600; color: var(--wheat); font-size: 1.18em; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+  .contact-rows {
+    display: grid; grid-template-columns: repeat(5, auto); justify-content: start; gap: 14px 34px;
+    padding-top: 24px; border-top: 1px solid rgba(247,241,230,0.16);
+  }
   .contact-row .label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 2px; color: var(--wheat); margin-bottom: 2px; }
-  .contact-row a { color: var(--flour); text-decoration: none; font-size: 1rem; }
+  .contact-row a { color: var(--flour); text-decoration: none; font-size: 0.98rem; }
   .contact-row a:hover { color: var(--wheat); }
 
   footer {
@@ -239,417 +348,366 @@
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     font-size: 0.75rem; color: var(--toasted); letter-spacing: 1px;
   }
-  footer .accent { font-family: "Caveat", cursive; font-weight: 600; font-size: 1.05rem; color: var(--toasted); }
+  footer .accent { font-family: "Caveat", cursive; font-weight: 600; font-size: 1.1rem; color: var(--toasted); }
 
   /* ===== LÆST EFNI ===== */
+  .lock-wrap { transition: filter .8s var(--ease), opacity .8s; }
   .locked { position: relative; }
-  .locked .lock-blur { filter: blur(11px); pointer-events: none; user-select: none; }
+  .locked .lock-wrap { filter: blur(11px); opacity: 0.85; pointer-events: none; user-select: none; }
   .lock-overlay {
     position: absolute; inset: 0; z-index: 5;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 12px; padding: 24px; text-align: center; border-radius: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; border-radius: 24px; cursor: pointer;
   }
-  .lock-overlay .lock-hint {
-    font-size: 0.88rem; color: var(--crust); font-weight: 700;
-    background: var(--flour); border: 1px solid var(--line-soft);
-    border-radius: 999px; padding: 9px 18px;
-    box-shadow: var(--shadow);
+  .lock-card {
+    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+    background: rgba(255,255,255,0.82);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid var(--line); border-radius: 20px;
+    padding: 18px 24px; box-shadow: var(--shadow-lift);
+    transition: transform .25s var(--ease);
   }
-  .lock-form { display: none; gap: 8px; }
-  .locked:hover .lock-form, .locked.show .lock-form, .lock-form:focus-within { display: flex; }
+  .locked:hover .lock-card { transform: translateY(-2px); }
+  .lock-title { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 0.95rem; color: var(--crust); }
+  .lock-title .lock-ic {
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--wheat); color: var(--crust);
+  }
+  .lock-more { display: none; flex-direction: column; align-items: center; gap: 10px; }
+  .locked:hover .lock-more, .locked.show .lock-more, .lock-card:focus-within .lock-more { display: flex; }
+  .lock-text { font-size: 0.82rem; color: var(--toasted); max-width: 270px; }
+  .lock-form { display: flex; gap: 8px; }
   .lock-form input {
     padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--flour); color: var(--crust); font-family: inherit;
-    font-size: 0.9rem; outline: none; text-align: center; width: 180px;
+    background: var(--white); color: var(--crust); font-family: inherit;
+    font-size: 0.9rem; outline: none; text-align: center; width: 170px;
   }
-  .lock-form input:focus { border-color: var(--wheat); }
+  .lock-form input:focus { border-color: var(--wheat); box-shadow: 0 0 0 3px rgba(216,176,119,.25); }
   .lock-form button {
     padding: 10px 20px; border: none; border-radius: 999px; cursor: pointer;
     background: var(--wheat); color: var(--crust); font-family: inherit;
-    font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    transition: background .2s;
   }
   .lock-form button:hover { background: var(--wheat-dark); }
-  .lock-error { font-size: 0.8rem; color: var(--crust); font-weight: 600; min-height: 1.2em; }
+  .lock-error { font-size: 0.8rem; color: #9A3B2E; font-weight: 600; }
+  .lock-error:empty { display: none; }
+  .lock-ask { font-size: 0.76rem; color: var(--toasted); }
+  .lock-ask a { color: var(--crust); font-weight: 700; }
+  .lock-card.shake { animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
 
+  /* ===== HREYFINGAR ===== */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .anim .bar-fill, .js .anim .gender-bar i { transform: scaleX(0); transition: transform 1.2s var(--ease); }
+  .js .anim .gender-bar i { transform-origin: left; }
+  .js .anim.go .bar-fill, .js .anim.go .gender-bar i { transform: scaleX(1); }
+  .js .anim .bar-row:nth-child(3) .bar-fill { transition-delay: .06s; }
+  .js .anim .bar-row:nth-child(4) .bar-fill { transition-delay: .12s; }
+  .js .anim .bar-row:nth-child(5) .bar-fill { transition-delay: .18s; }
+  .js .anim .bar-row:nth-child(6) .bar-fill { transition-delay: .24s; }
+  .js .anim .bar-row:nth-child(7) .bar-fill { transition-delay: .30s; }
 
-  /* top content */
-  .video-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .video-card {
-    display: block; position: relative; border-radius: 14px; overflow: hidden;
-    background: var(--flour); border: 1px solid var(--line-soft); text-decoration: none; color: var(--crust);
-    transition: transform .2s, box-shadow .2s;
+  /* farsíma CTA */
+  .mobile-cta { display: none; }
+
+  @media (max-width: 1100px) {
+    .logo-row { grid-template-columns: repeat(4, 1fr); }
+    .contact-rows { grid-template-columns: repeat(3, auto); }
   }
-  .video-card:hover { transform: translateY(-3px); border-color: var(--wheat); }
-  .video-card img { width: 100%; aspect-ratio: 9 / 14; object-fit: cover; display: block; }
-  .video-card .vc-views {
-    position: absolute; top: 10px; left: 10px;
-    background: rgba(74,53,36,0.85); color: var(--flour);
-    font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  }
-  .video-card .vc-platform {
-    position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%;
-    background: rgba(247,241,230,0.92); display: flex; align-items: center; justify-content: center; color: var(--crust);
-  }
-  .video-card .vc-body { padding: 10px 12px 12px; }
-  .video-card .vc-title { font-size: 0.82rem; font-weight: 700; line-height: 1.3; }
-  .video-card .vc-sub { font-size: 0.72rem; color: var(--toasted); margin-top: 3px; }
-  .sub-head { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--toasted); font-weight: 700; margin: 18px 0 10px; }
-  .sub-head:first-of-type { margin-top: 0; }
-
-  /* case study */
-  .case-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-  .case-kpi { background: var(--flour); border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px 18px; }
-  .case-kpi .ck-value { font-family: "Caveat", cursive; font-weight: 600; font-size: 2.4rem; line-height: 1; }
-  .case-kpi .ck-label { font-size: 0.74rem; color: var(--toasted); margin-top: 3px; }
-  .case-text { font-size: 0.92rem; color: var(--toasted); margin-bottom: 16px; }
-  .case-text strong { color: var(--crust); }
-  @media (max-width: 980px) { .video-grid { grid-template-columns: repeat(3, 1fr); } .case-kpis { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 700px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
-
   @media (max-width: 980px) {
     .layout { grid-template-columns: 1fr; padding-top: 110px; }
     .profile-card { position: static; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
-    .contact-rows { grid-template-columns: 1fr 1fr; }
+    body { padding-bottom: 76px; }
+    .mobile-cta {
+      display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+      align-items: center; justify-content: center; gap: 10px;
+      padding: 15px; border-radius: 999px; text-decoration: none;
+      background: var(--crust); color: var(--flour);
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      box-shadow: 0 12px 34px rgba(58,41,27,.35);
+    }
   }
   @media (max-width: 700px) {
-    .panel { padding: 24px; }
-    .aud-grid2, .services-grid, .ig-strip { grid-template-columns: 1fr; }
+    .panel { padding: 24px; border-radius: 20px; }
+    .panel > h2 { font-size: 1.55rem; }
+    .hero { padding: 26px; min-height: 420px; border-radius: 20px; }
+    .hero::after { background: linear-gradient(0deg, rgba(58,41,27,0.95) 0%, rgba(58,41,27,0.78) 55%, rgba(58,41,27,0.25) 100%); }
+    .hero-facts { gap: 18px; }
+    .aud-grid2, .services-grid { grid-template-columns: 1fr; }
     .aud-box.full { grid-column: span 1; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .shot.wide { grid-column: span 2; aspect-ratio: 16 / 10; }
     .logo-row { grid-template-columns: repeat(2, 1fr); }
-    .contact-rows { grid-template-columns: 1fr; }
-    .bg-photos .bg-half { width: 100%; }
-    .bg-photos .bg-right { display: none; }
+    .contact-panel { padding: 30px 24px; border-radius: 20px; }
+    .contact-rows { grid-template-columns: 1fr 1fr; }
+    .contact-logo { width: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .hero-img { animation: none; }
+    .js .anim .bar-fill, .js .anim .gender-bar i { transform: none; transition: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="bg-photos"><div class="bg-half bg-left"></div><div class="bg-half bg-right"></div></div>
+<div class="bg-glow"></div>
+<div class="progress" id="progress"></div>
 
 <div class="layout">
 
   <!-- LEFT: PROFILE CARD -->
-  <aside class="profile-card">
-    <img class="avatar" src="avatar.jpg" alt="Ragna Björg með nýbakað brauð">
+  <aside class="profile-card reveal">
+    <div class="avatar-wrap"><img class="avatar" src="avatar.jpg" alt="Ragna Björg með nýbakað brauð"></div>
     <img class="wordmark" src="logo.svg" alt="ragna.is">
     <div class="profile-tagline">....og allt sem gleður</div>
-    <div class="total-line">Allt að <b>1,4M</b> áhorf á mánuði</div>
+    <div class="total-line">Samanlögð mánaðarleg áhorf: <b>1,4M+</b></div>
     <div class="chips">
-      <a class="chip" href="https://instagram.com/ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg> 7.500</a>
-      <a class="chip" href="https://facebook.com/ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.7V21h2.8z"/></svg> 5.800</a>
-      <a class="chip" href="https://tiktok.com/@ragnabjorg" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg> 1.800</a>
+      <a class="chip" href="https://instagram.com/ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg> 7.767</a>
+      <a class="chip" href="https://facebook.com/ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.7V21h2.8z"/></svg> 6.418</a>
+      <a class="chip" href="https://tiktok.com/@ragnabjorg" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg> 1.600</a>
       <a class="chip" href="https://ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.5 5.5-5.5 13.5 0 19M12 2.5c5.5 5.5 5.5 13.5 0 19"/></svg> 42K</a>
     </div>
     <div class="tags">
       <span class="tag">Matur</span><span class="tag">Heimilið</span><span class="tag">Garðurinn</span><span class="tag">Tækni</span><span class="tag">Ferðalög</span><span class="tag">Lífsstíll</span>
     </div>
     <p class="profile-bio">Tæknigúrú, söngkona, efnisskapari, hjúkrunarfræðingur og lífstílsunnandi.<br>Súrdeig, græjur, heimilið, garðurinn, ferðalög og allt sem gleður.</p>
-    <a class="cta-btn" href="mailto:ragna@ragna.is">Hafðu samband</a>
+    <a class="cta-btn" href="mailto:ragna@ragna.is" data-track="cta_profile">Hafðu samband <span class="arrow">→</span></a>
     <div class="profile-foot">Samstarfskynning · 2026</div>
   </aside>
 
   <!-- RIGHT: CONTENT -->
   <div class="main-col">
 
-    <!-- STATS -->
-    <section class="panel locked">
-      <h2>Tölfræði <em>&amp; dreifing</em></h2>
-      <div class="panel-sub">Uppfært 6. október 2026 · miðlatölur eru meðaltal síðustu 90 daga</div>
-      <div class="lock-blur">
-      <div class="stats-grid">
-        <div class="stat-card hero-stat">
-          <div class="st-label"><span class="dot"></span>Áhorf á mánuði</div>
-          <div class="st-value">allt að 1,4M</div>
-          <div class="st-note">samanlagt á öllum miðlum í sterkasta mánuði (júní 2026). Meðaltal síðustu 90 daga: um 770.000</div>
+    <!-- HERO -->
+    <section class="hero reveal">
+      <img class="hero-img" src="bord.jpg" alt="">
+      <div class="hero-inner">
+        <span class="eyebrow">Samstarfskynning · 2026</span>
+        <h1>Efni sem gleður <span class="script">…og skilar árangri</span></h1>
+        <p>Matur, heimilið, garðurinn, tækni og ferðalög — fyrir trygga íslenska áhorfendur sem prófa það sem ég mæli með.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:ragna@ragna.is" data-track="cta_hero">Hafðu samband <span>→</span></a>
+          <a class="btn btn-ghost" href="#samstarf">Samstarfsmöguleikar</a>
         </div>
-        <div class="stat-card">
-          <div class="st-label"><span class="dot"></span>Instagram áhorf/mán</div>
-          <div class="st-value">541.000</div>
-          <div class="st-note">@ragna.is · 7.517 fylgjendur · 61.000 einstakir áhorfendur á 90 dögum</div>
-        </div>
-        <div class="stat-card t2">
-          <div class="st-label"><span class="dot"></span>Facebook áhorf/mán</div>
-          <div class="st-value">161.000</div>
-          <div class="st-note">ragna.is · 5.800 fylgjendur · 52% áhorfa frá fólki sem fylgir ekki</div>
-        </div>
-        <div class="stat-card t2">
-          <div class="st-label"><span class="dot"></span>ragna.is flettingar/mán</div>
-          <div class="st-value">42K</div>
-          <div class="st-note">bloggið, síðan 2010</div>
-        </div>
-        <div class="stat-card">
-          <div class="st-label"><span class="dot"></span>TikTok áhorf/mán</div>
-          <div class="st-value">27.400</div>
-          <div class="st-note">@ragnabjorg · 1.797 fylgjendur · 92% áhorfa úr For You</div>
-        </div>
-        <div class="stat-card t2">
-          <div class="st-label"><span class="dot"></span>Áhorf umfram fylgjendur</div>
-          <div class="st-value">50×</div>
-          <div class="st-note">efnið nær langt út fyrir fylgjendahópinn</div>
+        <div class="hero-facts">
+          <div class="hero-fact"><b>1,4M+</b><span>áhorf á mánuði</span></div>
+          <div class="hero-fact"><b>15.785</b><span>fylgjendur</span></div>
+          <div class="hero-fact"><b>2010</b><span>bloggað síðan</span></div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="panel locked anim reveal">
+      <span class="eyebrow">Tölurnar</span>
+      <h2>Tölfræði <em>&amp; dreifing</em></h2>
+      <div class="panel-sub">Uppfært 1. desember 2026</div>
+      <div class="lock-wrap">
+        <div class="stats-grid">
+          <div class="stat-card hero-stat">
+            <div class="st-label"><span class="dot"></span>Áhorf á mánuði</div>
+            <div class="st-value" data-to="1.4" data-dec="1" data-suffix="M+">1,4M+</div>
+            <div class="st-note">samanlagt á öllum miðlum</div>
+          </div>
+          <div class="stat-card">
+            <div class="st-label"><span class="dot"></span>Instagram áhorf/mán</div>
+            <div class="st-value" data-to="928000">928.000</div>
+            <div class="st-note">@ragna.is · 7.767 fylgjendur</div>
+          </div>
+          <div class="stat-card t2">
+            <div class="st-label"><span class="dot"></span>Facebook áhorf/mán</div>
+            <div class="st-value" data-to="419800">419.800</div>
+            <div class="st-note">ragna.is · 6.418 fylgjendur</div>
+          </div>
+          <div class="stat-card t2">
+            <div class="st-label"><span class="dot"></span>ragna.is flettingar/mán</div>
+            <div class="st-value" data-to="42" data-suffix="K">42K</div>
+            <div class="st-note">bloggið, síðan 2010</div>
+          </div>
+          <div class="stat-card">
+            <div class="st-label"><span class="dot"></span>TikTok áhorf/mán</div>
+            <div class="st-value" data-to="14400">14.400</div>
+            <div class="st-note">@ragnabjorg · 1.600 fylgjendur</div>
+          </div>
+          <div class="stat-card t2">
+            <div class="st-label"><span class="dot"></span>Áhorf umfram fylgjendur</div>
+            <div class="st-value" data-to="100" data-suffix="×">100×</div>
+            <div class="st-note">efnið nær langt út fyrir fylgjendahópinn</div>
+          </div>
+        </div>
+      </div>
       <div class="lock-overlay">
-        <div class="lock-hint">🔒 Læst efni</div>
-        <form class="lock-form">
-          <input type="password" placeholder="Aðgangsorð" autocomplete="off" aria-label="Aðgangsorð">
-          <button type="submit">Opna</button>
-        </form>
-        <div class="lock-error"></div>
+        <div class="lock-card">
+          <div class="lock-title"><span class="lock-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>Læst efni</div>
+          <div class="lock-more">
+            <div class="lock-text">Sláðu inn aðgangsorðið til að sjá tölur, áhorfendur og samstarfsaðila.</div>
+            <form class="lock-form">
+              <input type="password" placeholder="Aðgangsorð" autocomplete="off" aria-label="Aðgangsorð">
+              <button type="submit">Opna</button>
+            </form>
+            <div class="lock-error"></div>
+            <div class="lock-ask">Vantar þig aðgangsorð? <a href="mailto:ragna@ragna.is?subject=A%C3%B0gangsor%C3%B0%20%C3%A1%20samstarf.ragna.is">Sendu mér línu</a></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- AUDIENCE -->
-    <section class="panel locked">
+    <section class="panel locked anim reveal">
+      <span class="eyebrow">Áhorfendur</span>
       <h2>Tryggir <em>áhorfendur</em></h2>
-      <div class="panel-sub">Íslenskar konur með mikinn kaupmátt sem taka ákvarðanir um innkaup heimilisins · uppfært 6. október 2026</div>
-      <div class="lock-blur">
-      <div class="aud-grid2">
-        <div class="aud-box">
-          <h3><span class="dot"></span>Kyn</h3>
-          <div class="gender-split">
-            <div><div class="gender-percent women">84,3%</div><div class="gender-label">Konur</div></div>
-            <div><div class="gender-percent men">15,7%</div><div class="gender-label">Karlar</div></div>
+      <div class="panel-sub">Íslenskar konur með mikinn kaupmátt sem taka ákvarðanir um innkaup heimilisins</div>
+      <div class="lock-wrap">
+        <div class="aud-grid2">
+          <div class="aud-box">
+            <h3><span class="dot"></span>Kyn</h3>
+            <div class="gender-split">
+              <div><div class="gender-percent women" data-to="85" data-suffix="%">85%</div><div class="gender-label">Konur</div></div>
+              <div><div class="gender-percent men" data-to="15" data-suffix="%">15%</div><div class="gender-label">Karlar</div></div>
+            </div>
+            <div class="gender-bar"><i style="width:85%"></i><i style="width:15%"></i></div>
+          </div>
+          <div class="aud-box">
+            <h3><span class="dot"></span>Aldur</h3>
+            <div class="bar-row"><div class="bar-label narrow">18-24</div><div class="bar-bg"><div class="bar-fill" style="width:2%"></div></div><div class="bar-val">&lt;1%</div></div>
+            <div class="bar-row"><div class="bar-label narrow">25-34</div><div class="bar-bg"><div class="bar-fill" style="width:26%"></div></div><div class="bar-val">7%</div></div>
+            <div class="bar-row"><div class="bar-label narrow">35-44</div><div class="bar-bg"><div class="bar-fill" style="width:89%"></div></div><div class="bar-val">24%</div></div>
+            <div class="bar-row"><div class="bar-label narrow">45-54</div><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">27%</div></div>
+            <div class="bar-row"><div class="bar-label narrow">55-64</div><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div><div class="bar-val">23%</div></div>
+            <div class="bar-row"><div class="bar-label narrow">65+</div><div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div><div class="bar-val">19%</div></div>
+          </div>
+          <div class="aud-box full">
+            <h3><span class="dot" style="background:var(--toasted);"></span>Staðsetning fylgjenda</h3>
+            <div class="bar-row"><div class="bar-label">Reykjavík</div><div class="bar-bg"><div class="bar-fill t2" style="width:100%"></div></div><div class="bar-val">30,3%</div></div>
+            <div class="bar-row"><div class="bar-label">Kópavogur</div><div class="bar-bg"><div class="bar-fill t2" style="width:31%"></div></div><div class="bar-val">9,3%</div></div>
+            <div class="bar-row"><div class="bar-label">Hafnarfjörður</div><div class="bar-bg"><div class="bar-fill t2" style="width:24%"></div></div><div class="bar-val">7,4%</div></div>
+            <div class="bar-row"><div class="bar-label">Akureyri</div><div class="bar-bg"><div class="bar-fill t2" style="width:19%"></div></div><div class="bar-val">5,8%</div></div>
+            <div class="bar-row"><div class="bar-label">Garðabær</div><div class="bar-bg"><div class="bar-fill t2" style="width:16%"></div></div><div class="bar-val">4,8%</div></div>
+            <div class="bar-row"><div class="bar-label">Selfoss</div><div class="bar-bg"><div class="bar-fill t2" style="width:15%"></div></div><div class="bar-val">4,6%</div></div>
+            <div class="aud-note">Yfir 55% fylgjenda eru á höfuðborgarsvæðinu og 89% á Íslandi. Instagram og Facebook samanlagt, til 30. nóvember 2026.</div>
           </div>
         </div>
-        <div class="aud-box">
-          <h3><span class="dot"></span>Aldur fylgjenda</h3>
-          <div class="bar-row"><div class="bar-label narrow">18-24</div><div class="bar-bg"><div class="bar-fill" style="width:4%"></div></div><div class="bar-val">1,2%</div></div>
-          <div class="bar-row"><div class="bar-label narrow">25-34</div><div class="bar-bg"><div class="bar-fill" style="width:34%"></div></div><div class="bar-val">10,0%</div></div>
-          <div class="bar-row"><div class="bar-label narrow">35-44</div><div class="bar-bg"><div class="bar-fill" style="width:94%"></div></div><div class="bar-val">27,8%</div></div>
-          <div class="bar-row"><div class="bar-label narrow">45-54</div><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">29,7%</div></div>
-          <div class="bar-row"><div class="bar-label narrow">55-64</div><div class="bar-bg"><div class="bar-fill" style="width:68%"></div></div><div class="bar-val">20,1%</div></div>
-          <div class="bar-row"><div class="bar-label narrow">65+</div><div class="bar-bg"><div class="bar-fill" style="width:37%"></div></div><div class="bar-val">11,1%</div></div>
-          <div class="aud-note">Instagram, október 2026. Á Facebook er hópurinn eldri: 76% fylgjenda eru 45 ára og eldri.</div>
-        </div>
-        <div class="aud-box full">
-          <h3><span class="dot" style="background:var(--toasted);"></span>Staðsetning fylgjenda á Facebook</h3>
-          <div class="bar-row"><div class="bar-label">Reykjavík</div><div class="bar-bg"><div class="bar-fill t2" style="width:100%"></div></div><div class="bar-val">43,5%</div></div>
-          <div class="bar-row"><div class="bar-label">Kópavogur</div><div class="bar-bg"><div class="bar-fill t2" style="width:29%"></div></div><div class="bar-val">12,6%</div></div>
-          <div class="bar-row"><div class="bar-label">Hafnarfjörður</div><div class="bar-bg"><div class="bar-fill t2" style="width:24%"></div></div><div class="bar-val">10,4%</div></div>
-          <div class="bar-row"><div class="bar-label">Akureyri</div><div class="bar-bg"><div class="bar-fill t2" style="width:20%"></div></div><div class="bar-val">8,5%</div></div>
-          <div class="bar-row"><div class="bar-label">Selfoss</div><div class="bar-bg"><div class="bar-fill t2" style="width:15%"></div></div><div class="bar-val">6,6%</div></div>
-          <div class="aud-note">Yfir 66% fylgjenda eru á höfuðborgarsvæðinu. 91% fylgjenda á Instagram og 92% á Facebook eru á Íslandi. Á TikTok eru áhorfendur yngri: 66% konur, stærstu hóparnir 25-34 ára (31%) og 45-54 ára (31%), 96% á Íslandi.</div>
+        <div class="insight-box">
+          <div class="quote-mark">"</div>
+          <p>Kjarnahópurinn er <strong>konur 35 ára og eldri á Íslandi</strong> — hópur sem ákveður stóran hluta af innkaupum heimilisins, eldar og bakar reglulega, stendur í framkvæmdum og treystir meðmælum frá þeim sem þær fylgja.</p>
         </div>
       </div>
-      <div class="insight-box">
-        <div class="quote-mark">"</div>
-        <p>Kjarnahópurinn er <strong>konur 35 til 64 ára á Íslandi</strong>, hópur sem ákveður stóran hluta af innkaupum heimilisins, eldar og bakar reglulega, stendur í framkvæmdum og treystir meðmælum frá þeim sem þær fylgja.</p>
-      </div>
-    </div>
       <div class="lock-overlay">
-        <div class="lock-hint">🔒 Læst efni</div>
-        <form class="lock-form">
-          <input type="password" placeholder="Aðgangsorð" autocomplete="off" aria-label="Aðgangsorð">
-          <button type="submit">Opna</button>
-        </form>
-        <div class="lock-error"></div>
+        <div class="lock-card">
+          <div class="lock-title"><span class="lock-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>Læst efni</div>
+          <div class="lock-more">
+            <div class="lock-text">Sláðu inn aðgangsorðið til að sjá tölur, áhorfendur og samstarfsaðila.</div>
+            <form class="lock-form">
+              <input type="password" placeholder="Aðgangsorð" autocomplete="off" aria-label="Aðgangsorð">
+              <button type="submit">Opna</button>
+            </form>
+            <div class="lock-error"></div>
+            <div class="lock-ask">Vantar þig aðgangsorð? <a href="mailto:ragna@ragna.is?subject=A%C3%B0gangsor%C3%B0%20%C3%A1%20samstarf.ragna.is">Sendu mér línu</a></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- COLLAGE -->
-    <section class="panel">
+    <section class="panel reveal">
+      <span class="eyebrow">Um mig</span>
       <h2>Hæ, ég er <em>Ragna</em>.</h2>
-      <div class="panel-sub">Eldhúsið, garðurinn og útiveran, daglegt líf í myndum</div>
-      <img class="collage-img" src="collage.jpg" alt="Ragna Björg, bakstur, garðurinn, útivera">
-    </section>
-
-
-    <!-- TOP CONTENT -->
-    <section class="panel">
-      <h2>Vinsælasta <em>efnið</em></h2>
-      <div class="panel-sub">Mest skoðuðu myndböndin á Instagram og TikTok, smelltu til að horfa</div>
-      <div class="sub-head">Instagram Reels</div>
-      <div class="video-grid">
-        <a class="video-card" href="https://www.instagram.com/reel/DLvddZtgSxB/" target="_blank" rel="noopener">
-          <img src="ig-hjonabandssaela.jpg" alt="Hjónabandssæla" loading="lazy">
-          <span class="vc-views">159K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Hjónabandssæla</div><div class="vc-sub">Uppskrift · júlí 2025</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/reel/DZDQLSqIsGR/" target="_blank" rel="noopener">
-          <img src="ig-pizza.jpg" alt="Pizza a la Ragna" loading="lazy">
-          <span class="vc-views">113K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Pizza a la Ragna</div><div class="vc-sub">Uppskrift · júní 2026</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/reel/DSGHySoCHTY/" target="_blank" rel="noopener">
-          <img src="ig-mondlur.jpg" alt="Ristaðar möndlur" loading="lazy">
-          <span class="vc-views">108K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Ristaðar möndlur</div><div class="vc-sub">Jólauppskrift · des 2025</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/reel/DNqrd2Ro6Fg/" target="_blank" rel="noopener">
-          <img src="ig-flatey.jpg" alt="Vinkonuferð til Flateyjar" loading="lazy">
-          <span class="vc-views">103K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Vinkonuferð til Flateyjar</div><div class="vc-sub">Ferðalög · ágúst 2025</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/reel/DLNl6TdIL5i/" target="_blank" rel="noopener">
-          <img src="ig-utilegumatur.jpg" alt="Ferskari útilegumatur" loading="lazy">
-          <span class="vc-views">100K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Ferskari útilegumatur</div><div class="vc-sub">Útivera · júní 2025</div></div>
-        </a>
-      </div>
-      <div class="sub-head">TikTok og kostað efni</div>
-      <div class="video-grid">
-        <a class="video-card" href="https://www.tiktok.com/@ragnabjorg/video/7646479180850334998" target="_blank" rel="noopener">
-          <img src="tt-pizza.jpg" alt="Pizza a la Ragna" loading="lazy">
-          <span class="vc-views">37K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Pizza a la Ragna</div><div class="vc-sub">Uppskrift · júní 2026</div></div>
-        </a>
-        <a class="video-card" href="https://www.tiktok.com/@ragnabjorg/video/7370458471575194913" target="_blank" rel="noopener">
-          <img src="tt-pizzafraedi.jpg" alt="Pizzafræði Rögnu" loading="lazy">
-          <span class="vc-views">27K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Pizzafræði Rögnu</div><div class="vc-sub">Ooni ofn · 2024</div></div>
-        </a>
-        <a class="video-card" href="https://www.tiktok.com/@ragnabjorg/video/7634974434561936662" target="_blank" rel="noopener">
-          <img src="tt-suffukaka.jpg" alt="Einfaldasta súffukakan" loading="lazy">
-          <span class="vc-views">20K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Einfaldasta súffukakan</div><div class="vc-sub">Uppskrift · maí 2026</div></div>
-        </a>
-        <a class="video-card" href="https://www.tiktok.com/@ragnabjorg/video/7682379096550067459" target="_blank" rel="noopener">
-          <img src="tt-pottur.jpg" alt="Lokið á heita pottinum" loading="lazy">
-          <span class="vc-views">17K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Lokið á heita pottinum</div><div class="vc-sub">Garðurinn · sept 2026</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/reel/DZfljJco506/" target="_blank" rel="noopener">
-          <img src="ig-roboup.jpg" alt="RoboUP róbótasláttuvél" loading="lazy">
-          <span class="vc-views">99K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">RoboUP róbótasláttuvél</div><div class="vc-sub">Samstarf · Instagram · júní 2026</div></div>
-        </a>
-      </div>
+      <div class="panel-sub">Eldhúsið, garðurinn og útiveran — daglegt líf í myndum</div>
+      <img class="collage-img" src="collage.jpg" alt="Ragna Björg — bakstur, garðurinn, útivera" loading="lazy">
     </section>
 
     <!-- PARTNERS -->
-    <section class="panel locked">
+    <section class="panel locked reveal">
+      <span class="eyebrow">Traust</span>
       <h2>Hef unnið <em>með</em></h2>
       <div class="panel-sub">Vörumerki sem ég hef unnið með í kostuðum birtingum, uppskriftaþróun og öðru samstarfi</div>
-      <div class="lock-blur">
-      <div class="logo-row">
-        <div class="logo-cell"><img src="https://innnes.is/build/assets/logo.svg" alt="Innnes" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://www.isband.is/wp-content/uploads/2019/08/isband_logo_300x58.jpg" alt="ÍSBAND" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://lindsay.is/wp-content/uploads/2019/10/Lindsay_logo.png" alt="John Lindsay" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://danol.is/_content/OlgerdinVeva.Theme/assets/images/danol-web-logo.svg" alt="Danól" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://www.datocms-assets.com/96861/1730180156-utilif-1.svg" alt="Útilíf" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://x-sense.is/cdn/shop/files/X-Sense_LOGO-4.png?width=400" alt="X-Sense" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://static.wixstatic.com/media/28fcbb_b7b27e4d1fd945b086ad8e69ee61820a~mv2.png/v1/fill/w_236,h_230,al_c,q_85,enc_avif,quality_auto/AGRO-R-06-01.png" alt="Agro" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://static.wixstatic.com/media/246ff6_ea0e519deb474cf897fdb74bff3c5ffb~mv2.png/v1/fill/w_380,h_360,al_c,q_85,enc_avif,quality_auto/Original.png" alt="BEI Import" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://zikzakverslun.is/wp-content/uploads/2022/10/header-logo.png" alt="ZikZak" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://www.hraunsnef.is/icon.webp" alt="Hraunsnef Sveitahótel" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola" loading="lazy"></div>
-        <div class="logo-cell"><img src="https://circolo.is/cdn/shop/files/logo_9f32ead8-a651-4dd2-9ea0-369b78a9c6d1.png?width=320" alt="Circolo" loading="lazy"></div>
-        <div class="logo-cell"><img src="noisirius.png" alt="Nói Síríus" loading="lazy"></div>
-        <div class="logo-cell"><img src="knox.png" alt="Knox Hotels" loading="lazy"></div>
-        <div class="logo-cell"><img src="vaxa.png" alt="Vaxa" loading="lazy"></div>
+      <div class="lock-wrap">
+        <div class="logo-row">
+          <div class="logo-cell"><img src="https://innnes.is/build/assets/logo.svg" alt="Innnes" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://www.isband.is/wp-content/uploads/2019/08/isband_logo_300x58.jpg" alt="ÍSBAND" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://lindsay.is/wp-content/uploads/2019/10/Lindsay_logo.png" alt="John Lindsay" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://danol.is/_content/OlgerdinVeva.Theme/assets/images/danol-web-logo.svg" alt="Danól" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://www.datocms-assets.com/96861/1730180156-utilif-1.svg" alt="Útilíf" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://x-sense.is/cdn/shop/files/X-Sense_LOGO-4.png?width=400" alt="X-Sense" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://static.wixstatic.com/media/28fcbb_b7b27e4d1fd945b086ad8e69ee61820a~mv2.png/v1/fill/w_236,h_230,al_c,q_85,enc_avif,quality_auto/AGRO-R-06-01.png" alt="Agro" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://static.wixstatic.com/media/246ff6_ea0e519deb474cf897fdb74bff3c5ffb~mv2.png/v1/fill/w_380,h_360,al_c,q_85,enc_avif,quality_auto/Original.png" alt="BEI Import" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://zikzakverslun.is/wp-content/uploads/2022/10/header-logo.png" alt="ZikZak" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://www.hraunsnef.is/icon.webp" alt="Hraunsnef Sveitahótel" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola" loading="lazy"></div>
+          <div class="logo-cell"><img src="https://circolo.is/cdn/shop/files/logo_9f32ead8-a651-4dd2-9ea0-369b78a9c6d1.png?width=320" alt="Circolo" loading="lazy"></div>
+          <div class="logo-cell"><img src="noisirius.png" alt="Nói Síríus" loading="lazy"></div>
+          <div class="logo-cell"><img src="knox.png" alt="Knox Hotels" loading="lazy"></div>
+          <div class="logo-cell"><img src="vaxa.png" alt="Vaxa" loading="lazy"></div>
+        </div>
       </div>
-    </div>
       <div class="lock-overlay">
-        <div class="lock-hint">🔒 Læst efni</div>
-        <form class="lock-form">
-          <input type="password" placeholder="Aðgangsorð" autocomplete="off" aria-label="Aðgangsorð">
-          <button type="submit">Opna</button>
-        </form>
-        <div class="lock-error"></div>
+        <div class="lock-card">
+          <div class="lock-title"><span class="lock-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>Læst efni</div>
+          <div class="lock-more">
+            <div class="lock-text">Sláðu inn aðgangsorðið til að sjá tölur, áhorfendur og samstarfsaðila.</div>
+            <form class="lock-form">
+              <input type="password" placeholder="Aðgangsorð" autocomplete="off" aria-label="Aðgangsorð">
+              <button type="submit">Opna</button>
+            </form>
+            <div class="lock-error"></div>
+            <div class="lock-ask">Vantar þig aðgangsorð? <a href="mailto:ragna@ragna.is?subject=A%C3%B0gangsor%C3%B0%20%C3%A1%20samstarf.ragna.is">Sendu mér línu</a></div>
+          </div>
+        </div>
       </div>
     </section>
 
-
-    <!-- CASE STUDY -->
-    <section class="panel locked" data-lock="case">
-      <h2>Dæmi um <em>samstarf</em></h2>
-      <div class="panel-sub">ÍSBAND · Jeep Wrangler Rubicon 4xe · sumar 2026</div>
-      <div class="lock-blur">
-      <p class="case-text">Í tólf vikur var Jeep Wrangler Rubicon 4xe fjölskyldubíllinn okkar: hálendið, Heiðmörk, Norðausturland og búðarferðirnar. Efnið var ekki auglýsing heldur <strong>bíll í daglegu lífi</strong>, og það skilaði sér í dreifingu langt út fyrir fylgjendahópinn.</p>
-      <div class="case-kpis">
-        <div class="case-kpi"><div class="ck-value">128K</div><div class="ck-label">áhorf á 5 færslum á Instagram, Facebook og TikTok</div></div>
-        <div class="case-kpi"><div class="ck-value">61,5%</div><div class="ck-label">áhorfa á fyrsta reelinu frá fólki sem fylgir mér ekki</div></div>
-        <div class="case-kpi"><div class="ck-value">233K</div><div class="ck-label">áhorf til viðbótar á 4 færslum þar sem bíllinn sést (vöruinnsetning)</div></div>
-        <div class="case-kpi"><div class="ck-value">19</div><div class="ck-label">stories og eigið highlight sem stendur áfram á prófílnum</div></div>
-      </div>
-      <div class="video-grid">
-        <a class="video-card" href="https://www.instagram.com/reel/DaQpUKBIXCo/" target="_blank" rel="noopener">
-          <img src="jeep-reel1.jpg" alt="Jeep Wrangler Rubicon 4xe í sumar" loading="lazy">
-          <span class="vc-views">58K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Jeep Wrangler Rubicon 4xe í sumar</div><div class="vc-sub">Reel 1 · júlí 2026 · 61,5% utan fylgjenda</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/p/DabYGB7COkk/" target="_blank" rel="noopener">
-          <img src="jeep-nordaustur.jpg" alt="Ferðadagur um Norðausturland" loading="lazy">
-          <span class="vc-views">16K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Ferðadagur um Norðausturland</div><div class="vc-sub">Myndafærsla · júlí 2026</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/reel/Db1gIceIBZW/" target="_blank" rel="noopener">
-          <img src="jeep-heidmork.jpg" alt="Sól, Rubicon og þakið af" loading="lazy">
-          <span class="vc-views">23K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Sól, Rubicon og þakið af</div><div class="vc-sub">Reel 2 · ágúst 2026</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/reel/Db9K3kWoozR/" target="_blank" rel="noopener">
-          <img src="jeep-halendi.jpg" alt="Hálendið er tilfinning" loading="lazy">
-          <span class="vc-views">21K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Hálendið er tilfinning</div><div class="vc-sub">Reel 3 · ágúst 2026</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/reel/DeAXeb1olZl/" target="_blank" rel="noopener">
-          <img src="jeep-loka.jpg" alt="Samantekt sumarsins" loading="lazy">
-          <span class="vc-views">10K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Samantekt sumarsins</div><div class="vc-sub">Lokafærsla · október 2026</div></div>
-        </a>
-      </div>
-      <p class="case-text" style="margin:14px 0 0">Áhorf samtals á öllum miðlum. Á TikTok fundu nýir áhorfendur efnið með leit að „iceland rubicon" og „jeppar á íslandi", og 93% áhorfenda þar voru ekki fylgjendur.</p>
-
-      <div class="rule-soft" style="border-top:1px solid var(--line-soft);margin:26px 0 22px"></div>
-      <div class="panel-sub">X-SENSE · snjallir reyk- og vatnsskynjarar · maí til júní 2026</div>
-      <p class="case-text">Tvö reel um X-Sense kerfið með afsláttarkóðanum <strong>Ragna.is</strong>. Persónulegt efni, mælanleg sala.</p>
-      <div class="case-kpis">
-        <div class="case-kpi"><div class="ck-value">35K</div><div class="ck-label">áhorf á tveimur reelum</div></div>
-        <div class="case-kpi"><div class="ck-value">64%</div><div class="ck-label">pantana með áhrifavaldakóða komu í gegnum Ragna.is</div></div>
-        <div class="case-kpi"><div class="ck-value">9 af 14</div><div class="ck-label">pöntunum, hinir þrír kóðarnir skiluðu 1 til 3 hver</div></div>
-        <div class="case-kpi"><div class="ck-value">7.500</div><div class="ck-label">fylgjendur. Traust skiptir meira máli en stærð</div></div>
-      </div>
-      <div class="video-grid" style="grid-template-columns:repeat(5,1fr)">
-        <a class="video-card" href="https://www.instagram.com/reel/DYdQTWnIOec/" target="_blank" rel="noopener">
-          <img src="xsense-reykskynjari.jpg" alt="Reykskynjari sem vekur þig" loading="lazy">
-          <span class="vc-views">9K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Reykskynjari sem vekur þig</div><div class="vc-sub">Reel · maí 2026 · 48% utan fylgjenda</div></div>
-        </a>
-        <a class="video-card" href="https://www.instagram.com/reel/DZkX9CvIwtN/" target="_blank" rel="noopener">
-          <img src="xsense-vatnsleki.jpg" alt="Vatnslekinn sem kerfið greip" loading="lazy">
-          <span class="vc-views">25K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-          <div class="vc-body"><div class="vc-title">Vatnslekinn sem kerfið greip</div><div class="vc-sub">Reel · júní 2026 · Instagram og Facebook</div></div>
-        </a>
-      </div>
-      </div>
-      <div class="lock-overlay">
-        <div class="lock-hint">🔒 Læst efni</div>
-        <form class="lock-form">
-          <input type="password" placeholder="Aðgangsorð" autocomplete="off" aria-label="Aðgangsorð">
-          <button type="submit">Opna</button>
-        </form>
-        <div class="lock-error"></div>
+    <!-- GALLERY -->
+    <section class="panel reveal">
+      <span class="eyebrow">Efnið</span>
+      <h2>Það sem ég <em>fjalla um</em></h2>
+      <div class="panel-sub">Ljósmyndir og myndbönd sem ég vinn sjálf — frá eldhúsborðinu upp á hálendi</div>
+      <div class="gallery">
+        <figure class="shot wide"><img src="raekjubraud.jpg" alt="Ristað súrdeigsbrauð með rækjusalati" loading="lazy"><figcaption><small>Matur</small>Uppskriftir &amp; veitingar</figcaption></figure>
+        <figure class="shot"><img src="ragna.jpg" alt="Ragna í eldhúsinu" loading="lazy"><figcaption><small>Heimilið</small>Eldhúsið &amp; hönnun</figcaption></figure>
+        <figure class="shot"><img src="braud.jpg" alt="Nýbakað súrdeigsbrauð" loading="lazy"><figcaption><small>Bakstur</small>Súrdeig</figcaption></figure>
+        <figure class="shot"><img src="jeppi.jpg" alt="Jeppi á hálendinu" loading="lazy"><figcaption><small>Ferðalög</small>Hálendið &amp; heimurinn</figcaption></figure>
+        <figure class="shot"><img src="tjald.jpg" alt="Kaffibolli í tjaldinu" loading="lazy"><figcaption><small>Útivera</small>Tjaldvagn &amp; græjur</figcaption></figure>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="panel">
+    <section class="panel reveal" id="samstarf">
+      <span class="eyebrow">Samstarf</span>
       <h2>Samstarfs<em>möguleikar</em></h2>
       <div class="panel-sub">Hvernig við vinnum saman</div>
       <div class="services-grid">
-        <div class="service-card"><h3>Kostuð Instagram birting</h3><p>Mynd og texti á aðalreikningi með merkingu vörumerkis. Stories fylgja með.</p></div>
-        <div class="service-card t2"><h3>Reels og stutt myndbönd</h3><p>Frumsamið efni þar sem fjallað er um vöruna eða þjónustuna #samstarf</p></div>
-        <div class="service-card"><h3>Bloggfærsla á ragna.is</h3><p>Ítarleg færsla með myndum, SEO-vinnu og varanlegri viðveru á vefnum.</p></div>
-        <div class="service-card t2"><h3>TikTok myndbönd</h3><p>Stutt og hressandi myndbönd fyrir yngri hluta áhorfenda og víðari útbreiðslu.</p></div>
-        <div class="service-card t3"><h3>Uppskriftaþróun</h3><p>Sérhönnuð uppskrift með vörum vörumerkis, prófuð og ljósmynduð, tilbúin til notkunar.</p></div>
-        <div class="service-card t3"><h3>UGC efni</h3><p>Frumsamið mynd- og myndbandaefni sem þið getið nýtt í ykkar eigin auglýsingar og rásir.</p></div>
-        <div class="service-card"><h3>Heildarpakki</h3><p>Samtengd herferð yfir Instagram, blogg, Facebook og TikTok með samræmdum boðskap.</p></div>
-        <div class="service-card t2"><h3>Vörukynningar og viðburðir</h3><p>Viðvera í eigin persónu, vinnustofur, vörukynningar og viðburðir.</p></div>
+        <div class="service-card"><span class="service-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg></span><div><h3>Kostuð Instagram birting</h3><p>Mynd og texti á aðalreikningi með merkingu vörumerkis. Stories fylgja með.</p></div></div>
+        <div class="service-card"><span class="service-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div><h3>Reels og stutt myndbönd</h3><p>Frumsamið efni þar sem fjallað er um vöruna eða þjónustuna #samstarf</p></div></div>
+        <div class="service-card"><span class="service-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><h3>Bloggfærsla á ragna.is</h3><p>Ítarleg færsla með myndum, SEO-vinnu og varanlegri viðveru á vefnum.</p></div></div>
+        <div class="service-card"><span class="service-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><div><h3>TikTok myndbönd</h3><p>Stutt og hressandi myndbönd fyrir yngri hluta áhorfenda og víðari útbreiðslu.</p></div></div>
+        <div class="service-card"><span class="service-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13a6 6 0 1 1 12 0"/><path d="M4 13h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M12 4V3"/></svg></span><div><h3>Uppskriftaþróun</h3><p>Sérhönnuð uppskrift með vörum vörumerkis, prófuð og ljósmynduð, tilbúin til notkunar.</p></div></div>
+        <div class="service-card"><span class="service-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>UGC efni</h3><p>Frumsamið mynd- og myndbandaefni sem þið getið nýtt í ykkar eigin auglýsingar og rásir.</p></div></div>
+        <div class="service-card"><span class="service-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><h3>Heildarpakki</h3><p>Samtengd herferð yfir Instagram, blogg, Facebook og TikTok með samræmdum boðskap.</p></div></div>
+        <div class="service-card"><span class="service-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><h3>Vörukynningar og viðburðir</h3><p>Viðvera í eigin persónu, vinnustofur, vörukynningar og viðburðir.</p></div></div>
       </div>
       <div class="pricing-note">
-        <strong>Verð</strong>
-        Verð fer eftir umfangi. Hafðu samband fyrir tilboð.
+        <span><strong>Verð</strong> fer eftir umfangi. Hafðu samband fyrir tilboð.</span>
+        <a href="mailto:ragna@ragna.is?subject=Samstarf" data-track="cta_pricing">Fá tilboð →</a>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="contact-panel" id="hafa-samband">
-      <span class="small-label">Hvað næst</span>
+    <section class="contact-panel reveal" id="hafa-samband">
+      <div class="contact-top">
+        <span class="eyebrow">Hvað næst</span>
+        <img class="contact-logo" src="logo-flour.svg" alt="ragna.is">
+      </div>
       <div class="contact-message">
         Ef þú heldur að við gætum unnið vel saman, <span class="accent">heyrðu þá í mér.</span>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:ragna@ragna.is?subject=Samstarf" data-track="cta_contact">Senda tölvupóst <span>→</span></a>
+        <a class="btn btn-ghost" href="tel:+3548660781">866-0781</a>
       </div>
       <div class="contact-rows">
         <div class="contact-row"><div class="label">Netfang</div><a href="mailto:ragna@ragna.is">ragna@ragna.is</a></div>
@@ -664,9 +722,11 @@
 </div>
 
 <footer>
-  <div style="display:flex;align-items:center;gap:10px"><img src="mark.svg" alt="" style="height:18px"> Ragna Björg · Samstarfskynning · 2026</div>
+  <div>Ragna Björg · Samstarfskynning · 2026</div>
   <div class="accent">....og allt sem gleður</div>
 </footer>
+
+<a class="mobile-cta" href="mailto:ragna@ragna.is?subject=Samstarf" data-track="cta_mobile">Hafðu samband →</a>
 
 <script>
 // ===== LÓGÓ FALLBACK: ef mynd hleðst ekki birtist nafnið í staðinn =====
@@ -679,42 +739,97 @@ document.querySelectorAll(".logo-cell img").forEach(img => {
   });
 });
 
+// ===== HREYFINGAR: birting við skroll, talning og súlur =====
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fmt(n, dec) {
+  return n.toLocaleString("de-DE", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function countUp(el) {
+  const to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || "0", 10), suffix = el.dataset.suffix || "";
+  const finalText = el.textContent;
+  if (reduceMotion || isNaN(to)) return;
+  const dur = 1500, t0 = performance.now();
+  (function tick(now) {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = p < 1 ? fmt(to * e, dec) + suffix : finalText;
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+function inView(el) {
+  const r = el.getBoundingClientRect();
+  return r.top < window.innerHeight * 0.92 && r.bottom > 0;
+}
+function playSection(sec) {
+  if (sec.dataset.played || sec.classList.contains("locked") || !inView(sec)) return;
+  sec.dataset.played = "1";
+  sec.classList.add("go");
+  sec.querySelectorAll("[data-to]").forEach(countUp);
+}
+const animSections = [...document.querySelectorAll(".anim")];
+const revealEls = [...document.querySelectorAll(".reveal")];
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+  revealEls.forEach((el, i) => { el.style.transitionDelay = Math.min(i, 3) * 70 + "ms"; io.observe(el); });
+} else {
+  revealEls.forEach(el => el.classList.add("in"));
+}
+const progress = document.getElementById("progress");
+function onScroll() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  animSections.forEach(playSection);
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+
 // ===== LÆST EFNI (aðgangsorð opnar allt í einu) =====
-const LOCK_HASHES = { main: "655698ff48908900c0ac4ccac848c2d00f7fe6e0213de1d1fece6707c8e0e5bb", case: "1f58b1e965af65127ac83fca0a4daff741d74d4fe07f143bc44d46ebeb34ecf0" };
+const LOCK_HASH = "655698ff48908900c0ac4ccac848c2d00f7fe6e0213de1d1fece6707c8e0e5bb";
 async function sha256(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
-function unlockAll(group) {
+function track(name, props) {
+  try { if (window.posthog && posthog.capture) posthog.capture(name, props || {}); } catch (e) {}
+}
+function unlockAll() {
   document.querySelectorAll(".locked").forEach(sec => {
-    if ((sec.dataset.lock || "main") !== group) return;
-    const b = sec.querySelector(".lock-blur"); if (b) b.classList.remove("lock-blur");
     const o = sec.querySelector(".lock-overlay"); if (o) o.remove();
     sec.classList.remove("locked", "show");
   });
+  setTimeout(onScroll, 350);
 }
 document.querySelectorAll(".lock-overlay").forEach(o => {
-  o.addEventListener("click", () => o.closest(".locked").classList.add("show"));
+  o.addEventListener("click", () => {
+    const sec = o.closest(".locked"); if (!sec) return;
+    sec.classList.add("show");
+    const inp = o.querySelector("input"); if (inp && document.activeElement !== inp) inp.focus({ preventScroll: true });
+  });
 });
 document.querySelectorAll(".lock-form").forEach(f => {
   f.addEventListener("submit", async e => {
     e.preventDefault();
     const input = f.querySelector("input");
-    const h = await sha256(input.value.trim());
-    const group = f.closest(".locked").dataset.lock || "main";
-    if (h === LOCK_HASHES[group]) {
-      sessionStorage.setItem("ragna_unlock_" + group, h);
-      unlockAll(group);
+    const card = f.closest(".lock-card");
+    const h = await sha256(input.value.trim().toLowerCase());
+    if (h === LOCK_HASH) {
+      try { sessionStorage.setItem("ragna_unlock", h); } catch (err) {}
+      track("samstarf_unlocked");
+      unlockAll();
     } else {
-      f.parentElement.querySelector(".lock-error").textContent = "Rangt aðgangsorð";
+      card.querySelector(".lock-error").textContent = "Rangt aðgangsorð — reyndu aftur";
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
       input.value = ""; input.focus();
+      track("samstarf_unlock_failed");
     }
   });
 });
-Object.keys(LOCK_HASHES).forEach(g => { if (sessionStorage.getItem("ragna_unlock_" + g) === LOCK_HASHES[g]) unlockAll(g); });
+try { if (sessionStorage.getItem("ragna_unlock") === LOCK_HASH) unlockAll(); } catch (err) {}
+document.querySelectorAll("[data-track]").forEach(a => a.addEventListener("click", () => track("samstarf_cta", { button: a.dataset.track })));
+onScroll();
 
 // ===== POSTHOG =====
-// Settu project API key frá PostHog hér (Settings → Project API key)
 const POSTHOG_KEY = "phc_FMMJI5hipn1jsPpEki8ssQeMEv0NA7jA6oG8zAHpQoD";
 const POSTHOG_HOST = "https://eu.i.posthog.com";
 if (POSTHOG_KEY) {
