@@ -493,6 +493,11 @@
   .mail-toast a { color: var(--crust); background: var(--wheat); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 0.78rem; text-decoration: none; white-space: nowrap; }
   .mail-toast a:hover { background: var(--flour); }
   .mail-toast button { background: none; border: 0; color: var(--wheat); font-size: 1.1rem; cursor: pointer; padding: 0 2px; line-height: 1; }
+  /* mobile: ekkert má þrýsta síðunni út fyrir skjábreidd */
+  html { overflow-x: clip; }
+  .stats-grid > *, .video-grid > *, .case-kpis > *, .logo-row > * { min-width: 0; }
+  .stat-card .st-note { overflow-wrap: anywhere; }
+  @media (max-width: 700px) { .stat-card .st-value { font-size: 1.55rem; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
@@ -832,7 +837,7 @@
         <div class="case-kpi"><div class="ck-value">9 af 14</div><div class="ck-label">pöntunum, hinir þrír kóðarnir skiluðu 1 til 3 hver</div></div>
         <div class="case-kpi"><div class="ck-value">7.500</div><div class="ck-label">fylgjendur. Traust skiptir meira máli en stærð</div></div>
       </div>
-      <div class="video-grid" style="grid-template-columns:repeat(5,1fr)">
+      <div class="video-grid">
         <a class="video-card" href="https://www.instagram.com/reel/DYdQTWnIOec/" target="_blank" rel="noopener">
           <img src="xsense-reykskynjari.jpg" alt="Reykskynjari sem vekur þig" loading="lazy">
           <span class="vc-views">9K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
