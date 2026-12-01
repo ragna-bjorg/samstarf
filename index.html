@@ -485,6 +485,14 @@
   a.stat-card { display: block; text-decoration: none; color: inherit; cursor: pointer; }
   .stat-card .go { opacity: .55; margin-left: 2px; transition: opacity .2s, transform .2s; display: inline-block; }
   a.stat-card:hover .go { opacity: 1; transform: translate(2px,-2px); }
+  .mail-toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 200;
+    background: var(--crust); color: var(--flour); border-radius: 16px; padding: 14px 18px; box-shadow: 0 14px 40px rgba(74,53,36,.35);
+    font-size: 0.86rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; max-width: calc(100vw - 28px); transition: opacity .25s, transform .25s; }
+  .mail-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .mail-toast b { font-weight: 700; }
+  .mail-toast a { color: var(--crust); background: var(--wheat); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 0.78rem; text-decoration: none; white-space: nowrap; }
+  .mail-toast a:hover { background: var(--flour); }
+  .mail-toast button { background: none; border: 0; color: var(--wheat); font-size: 1.1rem; cursor: pointer; padding: 0 2px; line-height: 1; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
@@ -1025,6 +1033,29 @@ document.querySelectorAll(".lock-form").forEach(f => {
 Object.keys(LOCK_HASHES).forEach(g => { try { if (sessionStorage.getItem("ragna_unlock_" + g) === LOCK_HASHES[g]) unlockAll(g); } catch (err) {} });
 document.querySelectorAll("[data-track]").forEach(a => a.addEventListener("click", () => track("samstarf_cta", { button: a.dataset.track })));
 onScroll();
+
+// ===== NETFANG: afrita + opna í vefpósti ef ekkert póstforrit er uppsett =====
+(function () {
+  const toast = document.createElement("div");
+  toast.className = "mail-toast"; toast.setAttribute("role", "status");
+  document.body.appendChild(toast);
+  let timer;
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+    a.addEventListener("click", () => {
+      const m = a.getAttribute("href").match(/^mailto:([^?]+)(?:\?subject=(.*))?$/);
+      if (!m) return;
+      const to = m[1], su = m[2] || "Samstarf";
+      try { navigator.clipboard.writeText(to); } catch (e) {}
+      toast.innerHTML = '<span>Netfang afritað: <b>' + to + '</b></span>' +
+        '<a target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '">Opna í Gmail</a>' +
+        '<a target="_blank" rel="noopener" href="https://outlook.office.com/mail/deeplink/compose?to=' + to + '&subject=' + su + '">Opna í Outlook</a>' +
+        '<button type="button" aria-label="Loka">×</button>';
+      toast.querySelector("button").onclick = () => toast.classList.remove("on");
+      toast.classList.add("on");
+      clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("on"), 12000);
+    });
+  });
+})();
 
 // ===== POSTHOG =====
 const POSTHOG_KEY = "phc_FMMJI5hipn1jsPpEki8ssQeMEv0NA7jA6oG8zAHpQoD";
