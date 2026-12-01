@@ -445,6 +445,46 @@
     .contact-rows { grid-template-columns: 1fr 1fr; }
     .contact-logo { width: 120px; }
   }
+  /* top content */
+  .video-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .video-card {
+    display: block; position: relative; border-radius: 14px; overflow: hidden;
+    background: #fff; border: 1px solid var(--line-soft); text-decoration: none; color: var(--crust);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .video-card:hover { transform: translateY(-3px); border-color: var(--wheat); }
+  .video-card img { width: 100%; aspect-ratio: 9 / 14; object-fit: cover; display: block; }
+  .video-card .vc-views {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(74,53,36,0.85); color: var(--flour);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  }
+  .video-card .vc-platform {
+    position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(247,241,230,0.92); display: flex; align-items: center; justify-content: center; color: var(--crust);
+  }
+  .video-card .vc-body { padding: 10px 12px 12px; }
+  .video-card .vc-title { font-size: 0.82rem; font-weight: 700; line-height: 1.3; }
+  .video-card .vc-sub { font-size: 0.72rem; color: var(--toasted); margin-top: 3px; }
+  .sub-head { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--toasted); font-weight: 700; margin: 18px 0 10px; }
+  .sub-head:first-of-type { margin-top: 0; }
+
+  /* case study */
+  .case-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .case-kpi { background: var(--flour); border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px 18px; }
+  .case-kpi .ck-value { font-weight: 700; font-size: 1.9rem; line-height: 1.1; letter-spacing: -0.5px; }
+  .case-kpi .ck-label { font-size: 0.74rem; color: var(--toasted); margin-top: 3px; }
+  .case-text { font-size: 0.92rem; color: var(--toasted); margin-bottom: 16px; }
+  .case-text strong { color: var(--crust); }
+  @media (max-width: 980px) { .video-grid { grid-template-columns: repeat(3, 1fr); } .case-kpis { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+  .video-card:hover { box-shadow: 0 10px 26px rgba(74,53,36,.14); }
+  .video-card img { background: var(--crumb); }
+  .case-divider { border-top: 1px solid var(--line-soft); margin: 28px 0 22px; }
+  .case-brand { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--toasted); font-weight: 700; margin-bottom: 10px; }
+  a.stat-card { display: block; text-decoration: none; color: inherit; cursor: pointer; }
+  .stat-card .go { opacity: .55; margin-left: 2px; transition: opacity .2s, transform .2s; display: inline-block; }
+  a.stat-card:hover .go { opacity: 1; transform: translate(2px,-2px); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
@@ -465,12 +505,12 @@
     <div class="avatar-wrap"><img class="avatar" src="avatar.jpg" alt="Ragna Björg með nýbakað brauð"></div>
     <img class="wordmark" src="logo.svg" alt="ragna.is">
     <div class="profile-tagline">....og allt sem gleður</div>
-    <div class="total-line">Samanlögð mánaðarleg áhorf: <b>1,4M+</b></div>
+    <div class="total-line">Samanlögð mánaðarleg áhorf: <b>650K</b></div>
     <div class="chips">
-      <a class="chip" href="https://instagram.com/ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg> 7.767</a>
-      <a class="chip" href="https://facebook.com/ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.7V21h2.8z"/></svg> 6.418</a>
-      <a class="chip" href="https://tiktok.com/@ragnabjorg" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg> 1.600</a>
-      <a class="chip" href="https://ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.5 5.5-5.5 13.5 0 19M12 2.5c5.5 5.5 5.5 13.5 0 19"/></svg> 42K</a>
+      <a class="chip" href="https://instagram.com/ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg> 7.800</a>
+      <a class="chip" href="https://facebook.com/ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.7V21h2.8z"/></svg> 6.450</a>
+      <a class="chip" href="https://tiktok.com/@ragnabjorg" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg> 1.900</a>
+      <a class="chip" href="https://ragna.is" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.5 5.5-5.5 13.5 0 19M12 2.5c5.5 5.5 5.5 13.5 0 19"/></svg> 66,9K</a>
     </div>
     <div class="tags">
       <span class="tag">Matur</span><span class="tag">Heimilið</span><span class="tag">Garðurinn</span><span class="tag">Tækni</span><span class="tag">Ferðalög</span><span class="tag">Lífsstíll</span>
@@ -495,8 +535,8 @@
           <a class="btn btn-ghost" href="#samstarf">Samstarfsmöguleikar</a>
         </div>
         <div class="hero-facts">
-          <div class="hero-fact"><b>1,4M+</b><span>áhorf á mánuði</span></div>
-          <div class="hero-fact"><b>15.785</b><span>fylgjendur</span></div>
+          <div class="hero-fact"><b>650K</b><span>áhorf á mánuði</span></div>
+          <div class="hero-fact"><b>16.100</b><span>fylgjendur</span></div>
           <div class="hero-fact"><b>2010</b><span>bloggað síðan</span></div>
         </div>
       </div>
@@ -506,37 +546,37 @@
     <section class="panel locked anim reveal">
       <span class="eyebrow">Tölurnar</span>
       <h2>Tölfræði <em>&amp; dreifing</em></h2>
-      <div class="panel-sub">Uppfært 1. desember 2026</div>
+      <div class="panel-sub">Uppfært 1. desember 2026 · síðustu 30 dagar</div>
       <div class="lock-wrap">
         <div class="stats-grid">
           <div class="stat-card hero-stat">
             <div class="st-label"><span class="dot"></span>Áhorf á mánuði</div>
-            <div class="st-value" data-to="1.4" data-dec="1" data-suffix="M+">1,4M+</div>
-            <div class="st-note">samanlagt á öllum miðlum</div>
+            <div class="st-value" data-to="650" data-suffix="K">650K</div>
+            <div class="st-note">samanlagt á öllum miðlum síðustu 30 daga · allt að 1,4M í sterkasta mánuði (júní 2026)</div>
           </div>
-          <div class="stat-card">
+          <a class="stat-card" href="https://instagram.com/ragna.is" target="_blank" rel="noopener" data-track="stat_instagram">
             <div class="st-label"><span class="dot"></span>Instagram áhorf/mán</div>
-            <div class="st-value" data-to="928000">928.000</div>
-            <div class="st-note">@ragna.is · 7.767 fylgjendur</div>
-          </div>
-          <div class="stat-card t2">
+            <div class="st-value" data-to="441000">441.000</div>
+            <div class="st-note">@ragna.is · 7.800 fylgjendur <span class="go">↗</span></div>
+          </a>
+          <a class="stat-card t2" href="https://facebook.com/ragna.is" target="_blank" rel="noopener" data-track="stat_facebook">
             <div class="st-label"><span class="dot"></span>Facebook áhorf/mán</div>
-            <div class="st-value" data-to="419800">419.800</div>
-            <div class="st-note">ragna.is · 6.418 fylgjendur</div>
-          </div>
-          <div class="stat-card t2">
+            <div class="st-value" data-to="128000">128.000</div>
+            <div class="st-note">ragna.is · 6.450 fylgjendur <span class="go">↗</span></div>
+          </a>
+          <a class="stat-card t2" href="https://ragna.is" target="_blank" rel="noopener" data-track="stat_blog">
             <div class="st-label"><span class="dot"></span>ragna.is flettingar/mán</div>
-            <div class="st-value" data-to="42" data-suffix="K">42K</div>
-            <div class="st-note">bloggið, síðan 2010</div>
-          </div>
-          <div class="stat-card">
+            <div class="st-value" data-to="66.9" data-dec="1" data-suffix="K">66,9K</div>
+            <div class="st-note">bloggið, síðan 2010 <span class="go">↗</span></div>
+          </a>
+          <a class="stat-card" href="https://tiktok.com/@ragnabjorg" target="_blank" rel="noopener" data-track="stat_tiktok">
             <div class="st-label"><span class="dot"></span>TikTok áhorf/mán</div>
-            <div class="st-value" data-to="14400">14.400</div>
-            <div class="st-note">@ragnabjorg · 1.600 fylgjendur</div>
-          </div>
+            <div class="st-value" data-to="13500">13.500</div>
+            <div class="st-note">@ragnabjorg · 1.900 fylgjendur <span class="go">↗</span></div>
+          </a>
           <div class="stat-card t2">
             <div class="st-label"><span class="dot"></span>Áhorf umfram fylgjendur</div>
-            <div class="st-value" data-to="100" data-suffix="×">100×</div>
+            <div class="st-value" data-to="40" data-suffix="×">40×</div>
             <div class="st-note">efnið nær langt út fyrir fylgjendahópinn</div>
           </div>
         </div>
@@ -621,6 +661,69 @@
       <img class="collage-img" src="collage.jpg" alt="Ragna Björg — bakstur, garðurinn, útivera" loading="lazy">
     </section>
 
+    <!-- TOP CONTENT -->
+    <section class="panel reveal">
+      <span class="eyebrow">Vinsælt</span>
+      <h2>Vinsælasta <em>efnið</em></h2>
+      <div class="panel-sub">Mest skoðuðu myndböndin á Instagram og TikTok, smelltu til að horfa</div>
+      <div class="sub-head">Instagram Reels</div>
+      <div class="video-grid">
+        <a class="video-card" href="https://www.instagram.com/reel/DLvddZtgSxB/" target="_blank" rel="noopener">
+          <img src="ig-hjonabandssaela.jpg" alt="Hjónabandssæla" loading="lazy">
+          <span class="vc-views">159K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Hjónabandssæla</div><div class="vc-sub">Uppskrift · júlí 2025</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/reel/DZDQLSqIsGR/" target="_blank" rel="noopener">
+          <img src="ig-pizza.jpg" alt="Pizza a la Ragna" loading="lazy">
+          <span class="vc-views">113K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Pizza a la Ragna</div><div class="vc-sub">Uppskrift · júní 2026</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/reel/DSGHySoCHTY/" target="_blank" rel="noopener">
+          <img src="ig-mondlur.jpg" alt="Ristaðar möndlur" loading="lazy">
+          <span class="vc-views">108K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Ristaðar möndlur</div><div class="vc-sub">Jólauppskrift · des 2025</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/reel/DNqrd2Ro6Fg/" target="_blank" rel="noopener">
+          <img src="ig-flatey.jpg" alt="Vinkonuferð til Flateyjar" loading="lazy">
+          <span class="vc-views">103K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Vinkonuferð til Flateyjar</div><div class="vc-sub">Ferðalög · ágúst 2025</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/reel/DLNl6TdIL5i/" target="_blank" rel="noopener">
+          <img src="ig-utilegumatur.jpg" alt="Ferskari útilegumatur" loading="lazy">
+          <span class="vc-views">100K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Ferskari útilegumatur</div><div class="vc-sub">Útivera · júní 2025</div></div>
+        </a>
+      </div>
+      <div class="sub-head">TikTok og kostað efni</div>
+      <div class="video-grid">
+        <a class="video-card" href="https://www.tiktok.com/@ragnabjorg/video/7646479180850334998" target="_blank" rel="noopener">
+          <img src="tt-pizza.jpg" alt="Pizza a la Ragna" loading="lazy">
+          <span class="vc-views">37K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Pizza a la Ragna</div><div class="vc-sub">Uppskrift · júní 2026</div></div>
+        </a>
+        <a class="video-card" href="https://www.tiktok.com/@ragnabjorg/video/7370458471575194913" target="_blank" rel="noopener">
+          <img src="tt-pizzafraedi.jpg" alt="Pizzafræði Rögnu" loading="lazy">
+          <span class="vc-views">27K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Pizzafræði Rögnu</div><div class="vc-sub">Ooni ofn · 2024</div></div>
+        </a>
+        <a class="video-card" href="https://www.tiktok.com/@ragnabjorg/video/7634974434561936662" target="_blank" rel="noopener">
+          <img src="tt-suffukaka.jpg" alt="Einfaldasta súffukakan" loading="lazy">
+          <span class="vc-views">20K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Einfaldasta súffukakan</div><div class="vc-sub">Uppskrift · maí 2026</div></div>
+        </a>
+        <a class="video-card" href="https://www.tiktok.com/@ragnabjorg/video/7682379096550067459" target="_blank" rel="noopener">
+          <img src="tt-pottur.jpg" alt="Lokið á heita pottinum" loading="lazy">
+          <span class="vc-views">17K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v2.8c-1.5 0-2.8-.4-3.9-1.2v5.7c0 4.6-4.9 6.9-8.2 4.2-2.2-1.8-2.3-5.3-.2-7.2 1.2-1.1 2.7-1.5 4.3-1.2v2.9c-.9-.3-1.8-.2-2.5.5-1 1-.8 2.6.4 3.4 1.6 1 3.4-.2 3.4-2.1V3h2.8z"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Lokið á heita pottinum</div><div class="vc-sub">Garðurinn · sept 2026</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/reel/DZfljJco506/" target="_blank" rel="noopener">
+          <img src="ig-roboup.jpg" alt="RoboUP róbótasláttuvél" loading="lazy">
+          <span class="vc-views">99K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">RoboUP róbótasláttuvél</div><div class="vc-sub">Samstarf · Instagram · júní 2026</div></div>
+        </a>
+      </div>
+    </section>
+
     <!-- PARTNERS -->
     <section class="panel locked reveal">
       <span class="eyebrow">Traust</span>
@@ -650,6 +753,87 @@
           <div class="lock-title"><span class="lock-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>Læst efni</div>
           <div class="lock-more">
             <div class="lock-text">Sláðu inn aðgangsorðið til að sjá tölur, áhorfendur og samstarfsaðila.</div>
+            <form class="lock-form">
+              <input type="password" placeholder="Aðgangsorð" autocomplete="off" aria-label="Aðgangsorð">
+              <button type="submit">Opna</button>
+            </form>
+            <div class="lock-error"></div>
+            <div class="lock-ask">Vantar þig aðgangsorð? <a href="mailto:ragna@ragna.is?subject=A%C3%B0gangsor%C3%B0%20%C3%A1%20samstarf.ragna.is">Sendu mér línu</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDY -->
+    <section class="panel locked reveal" data-lock="case">
+      <span class="eyebrow">Árangur</span>
+      <h2>Dæmi um <em>samstarf</em></h2>
+      <div class="panel-sub">Niðurstöður úr nýlegum samstörfum</div>
+      <div class="lock-wrap">
+      <div class="case-brand">ÍSBAND · Jeep Wrangler Rubicon 4xe · sumar 2026</div>
+      <p class="case-text">Í tólf vikur var Jeep Wrangler Rubicon 4xe fjölskyldubíllinn okkar: hálendið, Heiðmörk, Norðausturland og búðarferðirnar. Efnið var ekki auglýsing heldur <strong>bíll í daglegu lífi</strong>, og það skilaði sér í dreifingu langt út fyrir fylgjendahópinn.</p>
+      <div class="case-kpis">
+        <div class="case-kpi"><div class="ck-value">128K</div><div class="ck-label">áhorf á 5 færslum á Instagram, Facebook og TikTok</div></div>
+        <div class="case-kpi"><div class="ck-value">61,5%</div><div class="ck-label">áhorfa á fyrsta reelinu frá fólki sem fylgir mér ekki</div></div>
+        <div class="case-kpi"><div class="ck-value">233K</div><div class="ck-label">áhorf til viðbótar á 4 færslum þar sem bíllinn sést (vöruinnsetning)</div></div>
+        <div class="case-kpi"><div class="ck-value">19</div><div class="ck-label">stories og eigið highlight sem stendur áfram á prófílnum</div></div>
+      </div>
+      <div class="video-grid">
+        <a class="video-card" href="https://www.instagram.com/reel/DaQpUKBIXCo/" target="_blank" rel="noopener">
+          <img src="jeep-reel1.jpg" alt="Jeep Wrangler Rubicon 4xe í sumar" loading="lazy">
+          <span class="vc-views">58K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Jeep Wrangler Rubicon 4xe í sumar</div><div class="vc-sub">Reel 1 · júlí 2026 · 61,5% utan fylgjenda</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/p/DabYGB7COkk/" target="_blank" rel="noopener">
+          <img src="jeep-nordaustur.jpg" alt="Ferðadagur um Norðausturland" loading="lazy">
+          <span class="vc-views">16K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Ferðadagur um Norðausturland</div><div class="vc-sub">Myndafærsla · júlí 2026</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/reel/Db1gIceIBZW/" target="_blank" rel="noopener">
+          <img src="jeep-heidmork.jpg" alt="Sól, Rubicon og þakið af" loading="lazy">
+          <span class="vc-views">23K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Sól, Rubicon og þakið af</div><div class="vc-sub">Reel 2 · ágúst 2026</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/reel/Db9K3kWoozR/" target="_blank" rel="noopener">
+          <img src="jeep-halendi.jpg" alt="Hálendið er tilfinning" loading="lazy">
+          <span class="vc-views">21K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Hálendið er tilfinning</div><div class="vc-sub">Reel 3 · ágúst 2026</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/reel/DeAXeb1olZl/" target="_blank" rel="noopener">
+          <img src="jeep-loka.jpg" alt="Samantekt sumarsins" loading="lazy">
+          <span class="vc-views">10K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Samantekt sumarsins</div><div class="vc-sub">Lokafærsla · október 2026</div></div>
+        </a>
+      </div>
+      <p class="case-text" style="margin:14px 0 0">Áhorf samtals á öllum miðlum. Á TikTok fundu nýir áhorfendur efnið með leit að „iceland rubicon" og „jeppar á íslandi", og 93% áhorfenda þar voru ekki fylgjendur.</p>
+
+      <div class="case-divider"></div>
+      <div class="case-brand">X-SENSE · snjallir reyk- og vatnsskynjarar · maí til júní 2026</div>
+      <p class="case-text">Tvö reel um X-Sense kerfið með afsláttarkóðanum <strong>Ragna.is</strong>. Persónulegt efni, mælanleg sala.</p>
+      <div class="case-kpis">
+        <div class="case-kpi"><div class="ck-value">35K</div><div class="ck-label">áhorf á tveimur reelum</div></div>
+        <div class="case-kpi"><div class="ck-value">64%</div><div class="ck-label">pantana með áhrifavaldakóða komu í gegnum Ragna.is</div></div>
+        <div class="case-kpi"><div class="ck-value">9 af 14</div><div class="ck-label">pöntunum, hinir þrír kóðarnir skiluðu 1 til 3 hver</div></div>
+        <div class="case-kpi"><div class="ck-value">7.500</div><div class="ck-label">fylgjendur. Traust skiptir meira máli en stærð</div></div>
+      </div>
+      <div class="video-grid" style="grid-template-columns:repeat(5,1fr)">
+        <a class="video-card" href="https://www.instagram.com/reel/DYdQTWnIOec/" target="_blank" rel="noopener">
+          <img src="xsense-reykskynjari.jpg" alt="Reykskynjari sem vekur þig" loading="lazy">
+          <span class="vc-views">9K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Reykskynjari sem vekur þig</div><div class="vc-sub">Reel · maí 2026 · 48% utan fylgjenda</div></div>
+        </a>
+        <a class="video-card" href="https://www.instagram.com/reel/DZkX9CvIwtN/" target="_blank" rel="noopener">
+          <img src="xsense-vatnsleki.jpg" alt="Vatnslekinn sem kerfið greip" loading="lazy">
+          <span class="vc-views">25K</span><span class="vc-platform"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div class="vc-body"><div class="vc-title">Vatnslekinn sem kerfið greip</div><div class="vc-sub">Reel · júní 2026 · Instagram og Facebook</div></div>
+        </a>
+      </div>
+      </div>
+      <div class="lock-overlay">
+        <div class="lock-card">
+          <div class="lock-title"><span class="lock-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>Læst efni</div>
+          <div class="lock-more">
+            <div class="lock-text">Sláðu inn aðgangsorðið til að sjá niðurstöður samstarfa.</div>
             <form class="lock-form">
               <input type="password" placeholder="Aðgangsorð" autocomplete="off" aria-label="Aðgangsorð">
               <button type="submit">Opna</button>
@@ -785,7 +969,10 @@ window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", onScroll);
 
 // ===== LÆST EFNI (aðgangsorð opnar allt í einu) =====
-const LOCK_HASH = "655698ff48908900c0ac4ccac848c2d00f7fe6e0213de1d1fece6707c8e0e5bb";
+const LOCK_HASHES = {
+  main: "655698ff48908900c0ac4ccac848c2d00f7fe6e0213de1d1fece6707c8e0e5bb",
+  case: "b0bb2abd1832445bf15e0725258f1fed9e77d40b92e6c49a3bc1384edf8e0a76"
+};
 async function sha256(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -793,8 +980,9 @@ async function sha256(str) {
 function track(name, props) {
   try { if (window.posthog && posthog.capture) posthog.capture(name, props || {}); } catch (e) {}
 }
-function unlockAll() {
+function unlockAll(group) {
   document.querySelectorAll(".locked").forEach(sec => {
+    if ((sec.dataset.lock || "main") !== group) return;
     const o = sec.querySelector(".lock-overlay"); if (o) o.remove();
     sec.classList.remove("locked", "show");
   });
@@ -812,20 +1000,21 @@ document.querySelectorAll(".lock-form").forEach(f => {
     e.preventDefault();
     const input = f.querySelector("input");
     const card = f.closest(".lock-card");
+    const group = f.closest(".locked").dataset.lock || "main";
     const h = await sha256(input.value.trim().toLowerCase());
-    if (h === LOCK_HASH) {
-      try { sessionStorage.setItem("ragna_unlock", h); } catch (err) {}
-      track("samstarf_unlocked");
-      unlockAll();
+    if (h === LOCK_HASHES[group]) {
+      try { sessionStorage.setItem("ragna_unlock_" + group, h); } catch (err) {}
+      track("samstarf_unlocked", { group: group });
+      unlockAll(group);
     } else {
       card.querySelector(".lock-error").textContent = "Rangt aðgangsorð — reyndu aftur";
       card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
       input.value = ""; input.focus();
-      track("samstarf_unlock_failed");
+      track("samstarf_unlock_failed", { group: group });
     }
   });
 });
-try { if (sessionStorage.getItem("ragna_unlock") === LOCK_HASH) unlockAll(); } catch (err) {}
+Object.keys(LOCK_HASHES).forEach(g => { try { if (sessionStorage.getItem("ragna_unlock_" + g) === LOCK_HASHES[g]) unlockAll(g); } catch (err) {} });
 document.querySelectorAll("[data-track]").forEach(a => a.addEventListener("click", () => track("samstarf_cta", { button: a.dataset.track })));
 onScroll();
 
